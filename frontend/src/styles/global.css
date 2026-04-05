@@ -1,0 +1,190 @@
+:root {
+  --background: #ffffff;
+  --foreground: #1e1b4b; /* Deep Indigo Navy */
+  --card: #ffffff;
+  --card-foreground: #1e1b4b;
+  --popover: #ffffff;
+  --popover-foreground: #1e1b4b;
+  --primary: #4338ca; /* Structural Indigo */
+  --primary-foreground: #ffffff;
+  --brand: #f97316; /* Strategic Orange Brand Accent */
+  --brand-foreground: #ffffff;
+  --secondary: #f8fafc;
+  --secondary-foreground: #1e1b4b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #fff7ed; /* Light Orange Tint */
+  --accent-foreground: #f97316;
+  --destructive: #ef4444; 
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #f97316;
+  --radius: 1rem;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fafafa; 
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Extremely subtle technical grid */
+  background-image: 
+    linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+    linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+    linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+  background-size: 80px 80px;
+  background-position: 0 0, 0 40px, 40px 40px, 40px 0;
+}
+
+/* Premium Component System */
+.p-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+  height: 3rem;
+  padding: 0 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  gap: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+/* Structural Primary (Indigo) */
+.p-button-primary {
+  background-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 6px -1px rgba(67, 56, 202, 0.2);
+}
+
+.p-button-primary:hover {
+  background-color: #3730a3;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(67, 56, 202, 0.25);
+}
+
+/* BRAND CALL TO ACTION (Orange) */
+.p-button-brand {
+  background-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 10px -2px rgba(249, 115, 22, 0.4);
+}
+
+.p-button-brand:hover {
+  background-color: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -5px rgba(249, 115, 22, 0.5);
+}
+
+.p-button-secondary {
+  background-color: #fff;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.p-button-secondary:hover {
+  background-color: var(--secondary);
+  border-color: #cbd5e1;
+}
+
+.p-card {
+  background-color: #fff;
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  overflow: hidden;
+  /* Stacked shadow for 'hand-crafted' depth */
+  box-shadow: 
+    0 1px 3px rgba(0,0,0,0.02),
+    0 10px 20px -5px rgba(0,0,0,0.04);
+}
+
+.p-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 
+    0 20px 30px -10px rgba(249, 115, 22, 0.15),
+    0 10px 20px -5px rgba(0,0,0,0.05);
+}
+
+.p-input {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.875rem 1.125rem;
+  font-size: 1rem;
+  color: var(--foreground);
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.p-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+}
+
+.p-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 0.4rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Progress Layouts (Orange Focus) */
+.p-progress-bar {
+  width: 100%;
+  height: 0.625rem;
+  background-color: var(--accent);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.p-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Typography Utilities */
+.text-brand { color: var(--brand); }
+.text-indigo { color: var(--primary); }
+.text-slate { color: var(--muted-foreground); }
+.font-black { font-weight: 900; }
+
+/* Dynamic Animations */
+@keyframes entrance {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-entrance {
+  animation: entrance 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
