@@ -36,7 +36,7 @@ const VideoPlayer = () => {
       }
     };
     fetchVideoDetails();
-  }, [id, user]);
+  }, [id, user?.token]);
 
   const handleViewIncrement = async () => {
     try {

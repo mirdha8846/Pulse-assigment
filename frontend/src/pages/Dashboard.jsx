@@ -52,7 +52,7 @@ const Dashboard = () => {
     });
 
     return () => { if (socketRef.current) socketRef.current.disconnect(); };
-  }, [user, sortBy]);
+  }, [user?.token, user?.organizationId, sortBy]);
 
   const fetchVideos = async () => {
     try {
